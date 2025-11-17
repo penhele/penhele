@@ -2,14 +2,14 @@
 
 ## About me
 - 🎓 A student at Gunadarma University  
-- 👨🏻‍💻 Currently learning Android development (Flutter & Kotlin)  
+- 👨🏻‍💻 Currently learning Android development (Flutter)  
 - 🎺 A jazz music enthusiast
 - 🇮🇩 Indonesian
 
 ## What i am learning 
-- 📱 Android Development using Flutter and Kotlin   
-- 🛜 Backend using Golang and PHP (Laravel)
-- Improving my English language skills
+- 📱 Android Development using Flutter  
+- 🛜 Backend using ReactJs (NextJs)
+- Improving my English and Chinese language skills
 
 ## My social media
 - [Linkedin](https://www.linkedin.com/in/stephenhelenus/) : @stephenhelenus
