@@ -1,0 +1,37 @@
+name: Update contribution graph
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate light and dark contribution graphs
+        run: |
+          mkdir -p assets
+          curl -fsSL "https://ghchart.rshah.org/38bdf8/${{ github.repository_owner }}" -o raw.svg
+          # Light: empty #ebedf0, levels 1-4 light -> dark blue
+          sed -e 's/#EEEEEE/#ebedf0/g' -e 's/#767676/#57606a/g' \
+              -e 's/#85ffff/#bae6fd/g' -e 's/#6bf0ff/#7dd3fc/g' \
+              -e 's/#38bdf8/#38bdf8/g' -e 's/#2d97c6/#0369a1/g' raw.svg > assets/contributions-light.svg
+          # Dark: empty #161b22, levels 1-4 dim -> bright blue
+          sed -e 's/#EEEEEE/#161b22/g' -e 's/#767676/#8b949e/g' \
+              -e 's/#85ffff/#0c4a6e/g' -e 's/#6bf0ff/#075985/g' \
+              -e 's/#38bdf8/#0ea5e9/g' -e 's/#2d97c6/#7dd3fc/g' raw.svg > assets/contributions-dark.svg
+          rm raw.svg
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "chore: update contribution graph"
+          git push

@@ -27,13 +27,11 @@ I believe great software is built through continuous learning, collaboration, an
 <div align="center">
 
 <a href="https://github.com/penhele">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=penhele&theme=react-dark&bg_color=0d1117&color=38bdf8&line=38bdf8&point=ffffff&area=true&hide_border=true" alt="Contribution activity graph" width="100%" />
-</a>
-
-<br><br>
-
-<a href="https://github.com/penhele">
-  <img src="https://ghchart.rshah.org/38bdf8/penhele" alt="Contribution calendar" width="95%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/contributions-light.svg" />
+    <img src="assets/contributions-light.svg" alt="Contribution graph" width="95%" />
+  </picture>
 </a>
 
 </div>
